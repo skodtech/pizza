@@ -4,12 +4,14 @@ import { CompositeScreenProps } from "@react-navigation/native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 
 import { Icon } from "@/components/Icon"
+import { BookProvider } from "@/context/BookContext"
 import { EpisodeProvider } from "@/context/EpisodeContext"
 import { translate } from "@/i18n/translate"
 import { DemoCommunityScreen } from "@/screens/DemoCommunityScreen"
 import { DemoDebugScreen } from "@/screens/DemoDebugScreen"
 import { DemoPodcastListScreen } from "@/screens/DemoPodcastListScreen"
 import { DemoShowroomScreen } from "@/screens/DemoShowroomScreen/DemoShowroomScreen"
+import { LikedBooksScreen } from "@/screens/LikedBooksScreen"
 import { useAppTheme } from "@/theme/context"
 import type { ThemedStyle } from "@/theme/types"
 
@@ -20,6 +22,7 @@ export type DemoTabParamList = {
   DemoShowroom: { queryIndex?: string; itemIndex?: string }
   DemoDebug: undefined
   DemoPodcastList: undefined
+  LikedBooks: undefined
 }
 
 /**
@@ -49,18 +52,19 @@ export function DemoNavigator() {
   } = useAppTheme()
 
   return (
-    <EpisodeProvider>
-      <Tab.Navigator
-        screenOptions={{
-          headerShown: false,
-          tabBarHideOnKeyboard: true,
-          tabBarStyle: themed([$tabBar, { height: bottom + 70 }]),
-          tabBarActiveTintColor: colors.text,
-          tabBarInactiveTintColor: colors.text,
-          tabBarLabelStyle: themed($tabBarLabel),
-          tabBarItemStyle: themed($tabBarItem),
-        }}
-      >
+    <BookProvider>
+      <EpisodeProvider>
+        <Tab.Navigator
+          screenOptions={{
+            headerShown: false,
+            tabBarHideOnKeyboard: true,
+            tabBarStyle: themed([$tabBar, { height: bottom + 70 }]),
+            tabBarActiveTintColor: colors.text,
+            tabBarInactiveTintColor: colors.text,
+            tabBarLabelStyle: themed($tabBarLabel),
+            tabBarItemStyle: themed($tabBarItem),
+          }}
+        >
         <Tab.Screen
           name="DemoShowroom"
           component={DemoShowroomScreen}
@@ -113,8 +117,21 @@ export function DemoNavigator() {
             ),
           }}
         />
+
+        <Tab.Screen
+          name="LikedBooks"
+          component={LikedBooksScreen}
+          options={{
+            tabBarLabel: "Books",
+            tabBarAccessibilityLabel: "Books tab",
+            tabBarIcon: ({ focused }) => (
+              <Icon icon="check" color={focused ? colors.tint : colors.tintInactive} size={30} />
+            ),
+          }}
+        />
       </Tab.Navigator>
-    </EpisodeProvider>
+      </EpisodeProvider>
+    </BookProvider>
   )
 }
 
