@@ -21,6 +21,18 @@ export interface EpisodeItem {
   categories: string[]
 }
 
+export interface BookItem {
+  id: string
+  title: string
+  author: string
+  thumbnail: string
+  description: string
+  publishedDate: string
+  pageCount: number
+  categories: string[]
+  rating?: number
+}
+
 export interface ApiFeedResponse {
   status: string
   feed: {
